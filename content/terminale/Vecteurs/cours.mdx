@@ -1,0 +1,136 @@
+---
+titre: "Géométrie de l'espace : vecteurs, droites et plans"
+ordre: 11
+partie: "Géométrie"
+---
+
+L'espace est muni d'un repère $(O\,;\vec{\imath},\vec{\jmath},\vec{k})$.
+
+---
+
+## 1. Vecteurs, milieu, distance
+
+**Coordonnées d'un vecteur :**
+$$\overrightarrow{AB}\begin{pmatrix}x_B-x_A\\ y_B-y_A\\ z_B-z_A\end{pmatrix}$$
+
+**Milieu** $I$ de $[AB]$ (on fait la moyenne de chaque coordonnée) :
+$$I\left(\frac{x_A+x_B}{2}\ ;\ \frac{y_A+y_B}{2}\ ;\ \frac{z_A+z_B}{2}\right)$$
+
+**Distance :**
+$$AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$$
+
+**Relation de Chasles :**
+$$\overrightarrow{AB}=\overrightarrow{AC}+\overrightarrow{CB}$$
+
+**Construire un point** $F$ tel que $\overrightarrow{AF}=\overrightarrow{AB}+\overrightarrow{AD}$ : on additionne les coordonnées de $\overrightarrow{AB}$ et $\overrightarrow{AD}$, puis $F=A+\overrightarrow{AF}$.
+
+---
+
+## 2. Colinéarité et alignement
+
+- Deux vecteurs $\vec u$ et $\vec v$ sont **colinéaires** s'il existe un réel $k$ tel que
+$$\vec v=k\,\vec u.$$
+- Trois points $A$, $B$, $C$ sont **alignés** si et seulement si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires.
+
+**Pour vérifier :** on calcule le rapport coordonnée par coordonnée. Si le même $k$ convient pour les trois coordonnées, les vecteurs sont colinéaires.
+
+---
+
+## 3. Résoudre un système de 2 inconnues
+
+On rencontre ce type de système pour la **coplanarité**, pour l'**intersection de deux droites** (inconnues $t$ et $s$) et pour l'**appartenance à un plan** (inconnues $p$ et $q$). On a **3 équations** pour **2 inconnues**.
+
+**Démarche :**
+
+1. Choisir **deux équations** et les résoudre (par substitution ou par combinaison).
+2. On obtient les valeurs des deux inconnues.
+3. **Vérifier la troisième équation** avec ces valeurs.
+   - Elle est vraie : le système a **une solution**.
+   - Elle est fausse : le système n'a **aucune solution**.
+
+**Exemple 1 (une solution).**
+$$\begin{cases} a+b=3 \\ a-b=1 \\ 2a+b=5 \end{cases}$$
+
+- On additionne les deux premières équations : $2a=4$, donc $a=2$.
+- Dans la première : $2+b=3$, donc $b=1$.
+- Vérification de la troisième : $2\times2+1=5$ $\checkmark$
+
+Le système a pour solution $(a\,;b)=(2\,;1)$.
+
+**Exemple 2 (aucune solution).**
+$$\begin{cases} a+b=3 \\ a-b=1 \\ 2a+b=6 \end{cases}$$
+
+- Les deux premières équations donnent encore $a=2$ et $b=1$.
+- Vérification de la troisième : $2\times2+1=5\neq6$ (faux)
+
+Le système n'a **pas de solution**.
+
+---
+
+## 4. Coplanarité
+
+Soient $\vec u$ et $\vec v$ non colinéaires. Le vecteur $\vec w$ est **coplanaire** avec $\vec u$ et $\vec v$ si
+$$\vec w=a\,\vec u+b\,\vec v$$
+a une solution $(a\,;b)$. On écrit les trois équations (une par coordonnée) et on applique la démarche de la partie 3.
+
+Quatre points $A,B,C,M$ (avec $A,B,C$ non alignés) sont **coplanaires** si
+$$\overrightarrow{AM}=a\,\overrightarrow{AB}+b\,\overrightarrow{AC}$$
+a une solution.
+
+---
+
+## 5. Droites : représentation paramétrique et positions relatives
+
+**Représentation paramétrique** de la droite passant par $A$ de vecteur directeur $\vec u\,(u_1\,;u_2\,;u_3)$ :
+$$\begin{cases} x=x_A+k\,u_1 \\ y=y_A+k\,u_2 \\ z=z_A+k\,u_3 \end{cases}\qquad k\in\mathbb R$$
+
+**Positions relatives** de $d$ (direction $\vec u$) et $d'$ (direction $\vec v$) :
+
+1. **$\vec u$ et $\vec v$ colinéaires** : les droites sont parallèles.
+   - **confondues** si un point de $d$ est sur $d'$ ;
+   - **strictement parallèles** sinon.
+2. **$\vec u$ et $\vec v$ non colinéaires** : on égale les trois coordonnées (inconnues $t$ et $s$) et on résout le système de la partie 3.
+   - une solution : droites **sécantes**, on calcule le point d'intersection ;
+   - aucune solution : droites **non coplanaires**.
+
+---
+
+## 6. Plans : représentation paramétrique et appartenance
+
+**Représentation paramétrique** du plan passant par $A$ et dirigé par $\vec u$ et $\vec v$ non colinéaires :
+$$\begin{cases} x=x_A+p\,u_1+q\,v_1 \\ y=y_A+p\,u_2+q\,v_2 \\ z=z_A+p\,u_3+q\,v_3 \end{cases}\qquad (p,q)\in\mathbb R^2$$
+
+**Un point $M$ appartient au plan** si le système en $(p\,;q)$, obtenu en remplaçant $x,y,z$ par les coordonnées de $M$, a une solution (démarche de la partie 3). Sinon, $M$ n'appartient pas au plan.
+
+**Plan défini par trois points** $A,B,C$ non alignés : on prend $\vec u=\overrightarrow{AB}$ et $\vec v=\overrightarrow{AC}$.
+
+---
+
+## 7. Droite et plan, deux plans
+
+Soit une droite $\Delta$ de vecteur directeur $\vec w$ et un plan $\mathcal P$ dirigé par $\vec u$ et $\vec v$.
+
+- Si $\vec w=a\,\vec u+b\,\vec v$ : $\Delta$ est **parallèle** à $\mathcal P$.
+  - **incluse** dans $\mathcal P$ si un de ses points est dans $\mathcal P$ ;
+  - **strictement parallèle** sinon.
+- Sinon : $\Delta$ **coupe** $\mathcal P$ en un seul point. On remplace $x,y,z$ de la droite dans la représentation du plan et on résout le système en $(k\,;p\,;q)$.
+
+**Deux plans** sont **parallèles** si les vecteurs directeurs de l'un sont des combinaisons des vecteurs directeurs de l'autre. Sinon, ils sont **sécants** selon une droite.
+
+---
+
+## 8. Dans un cube $ABCDEFGH$
+
+Repère $\left(A\,;\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE}\right)$ :
+$$A(0;0;0),\ B(1;0;0),\ D(0;1;0),\ E(0;0;1),\ C(1;1;0),\ F(1;0;1),\ H(0;1;1),\ G(1;1;1)$$
+
+**Chasles :**
+$$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD},\qquad \overrightarrow{AG}=\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AE},\qquad \overrightarrow{EG}=\overrightarrow{AC}$$
+
+**Réflexes :**
+
+- Les quatre grandes diagonales ont le même milieu, le centre du cube.
+- Si $I,J$ sont les milieux de $[EF]$ et $[FG]$, alors $\overrightarrow{IJ}=\dfrac12\overrightarrow{EG}$.
+- Pour montrer que deux plans sont parallèles, on écrit les vecteurs de l'un comme combinaisons de ceux de l'autre.
+- Pour montrer que des points sont coplanaires, on décompose un vecteur sur deux autres.
+---
